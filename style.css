@@ -1,0 +1,326 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #020824,
+        #071b49,
+        #102c65,
+        #020824
+    );
+    color: white;
+}
+
+/* FONDO */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#8acaff 1px, transparent 1px);
+    background-size: 70px 70px, 110px 110px;
+    background-position: 0 0, 35px 35px;
+    opacity: 0.45;
+    animation: starsMove 25s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+/* FUEGOS ARTIFICIALES */
+
+.firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: explode 2.5s ease-out infinite;
+}
+
+.firework::before,
+.firework::after {
+    content: "";
+    position: absolute;
+    inset: -45px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        transparent 35%,
+        #69d5ff 36%,
+        transparent 38%
+    );
+    animation: spark 2.5s ease-out infinite;
+}
+
+.firework1 {
+    top: 20%;
+    left: 20%;
+    background: #65d8ff;
+    box-shadow: 0 0 20px #65d8ff;
+}
+
+.firework2 {
+    top: 35%;
+    right: 20%;
+    background: #b48cff;
+    box-shadow: 0 0 20px #b48cff;
+    animation-delay: 0.7s;
+}
+
+.firework3 {
+    bottom: 20%;
+    left: 30%;
+    background: #ffcf70;
+    box-shadow: 0 0 20px #ffcf70;
+    animation-delay: 1.2s;
+}
+
+.firework4 {
+    bottom: 30%;
+    right: 30%;
+    background: #ff78c8;
+    box-shadow: 0 0 20px #ff78c8;
+    animation-delay: 1.8s;
+}
+
+@keyframes explode {
+    0%, 100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    30% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+}
+
+@keyframes spark {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* CONTENEDOR */
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* TARJETA */
+
+.card {
+    width: 100%;
+    max-width: 600px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(5, 19, 55, 0.85);
+    border: 1px solid rgba(120, 190, 255, 0.4);
+    border-radius: 25px;
+    box-shadow:
+        0 0 35px rgba(47, 143, 255, 0.2),
+        inset 0 0 25px rgba(47, 143, 255, 0.08);
+    backdrop-filter: blur(12px);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.decoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    color: #8edaff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #238cff;
+}
+
+.subtitle {
+    color: #c6dfff;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.card h2 {
+    font-size: 25px;
+    line-height: 1.5;
+    margin-bottom: 35px;
+    color: #ffffff;
+}
+
+/* BOTONES */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    min-height: 55px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#yesButton {
+    background: linear-gradient(135deg, #168bff, #65caff);
+    color: white;
+    box-shadow: 0 0 18px rgba(70, 170, 255, 0.5);
+}
+
+#yesButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #4dbbff;
+}
+
+#noButton {
+    background: #e8e8e8;
+    color: #333;
+    position: relative;
+    z-index: 5;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #9cbce9;
+    font-size: 13px;
+}
+
+/* VENTANA EMERGENTE */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-content {
+    width: 100%;
+    max-width: 380px;
+    padding: 35px;
+    text-align: center;
+    background: linear-gradient(145deg, #0b2860, #123e80);
+    border: 1px solid #75caff;
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(74, 169, 255, 0.5);
+    animation: appear 0.4s ease;
+}
+
+.heart {
+    font-size: 45px;
+}
+
+.popup-content h2 {
+    margin: 15px 0;
+    color: #a8e2ff;
+}
+
+.popup-content p {
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+#closePopup {
+    background: #65baff;
+    color: #05234c;
+}
+
+/* MENSAJE DESPUÉS DE 50 INTENTOS */
+
+.attempt-message {
+    margin-top: 20px;
+    color: #ffb7d9;
+    font-weight: bold;
+    animation: appear 0.5s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+    .card {
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+    .buttons {
+        gap: 15px;
+    }
+
+    button {
+        padding: 12px 22px;
+    }
+}
